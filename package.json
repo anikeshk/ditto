@@ -1,0 +1,31 @@
+{
+  "name": "ditto",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy --tag \"$(git rev-parse HEAD)\"",
+    "typecheck": "cf workers types && tsc -b",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "db:migrate": "cf d1 migrations apply e8fb98ee-1cb4-46a5-9cc3-8617082e446a --dir migrations"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

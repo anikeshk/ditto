@@ -1,0 +1,20 @@
+[
+  {
+    "name": "acme-web",
+    "repo": "ditto-acme/acme-web",
+    "platform": "pages",
+    "cfName": "acme-web",
+    "lockfile": "package-lock.json",
+    "ecosystem": "npm",
+    "url": "https://acme-web-40b.pages.dev"
+  },
+  {
+    "name": "acme-api",
+    "repo": "ditto-acme/acme-api",
+    "platform": "workers",
+    "cfName": "acme-api",
+    "lockfile": "uv.lock",
+    "ecosystem": "PyPI",
+    "url": "https://acme-api.ditto-acme.workers.dev"
+  }
+]
