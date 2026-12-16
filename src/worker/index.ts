@@ -73,19 +73,18 @@ function factsForLlm(action: Action, data: any) {
     return data.apps.map((a: any) => ({
       app: a.app,
       status: a.status,
-      main: a.mainSha,
-      live: a.live.map((l: any) => ({ commit: l.sha ?? "untagged", trafficPct: l.pct, commitsBehindMain: l.behindBy })),
-      liveButFixedOnMain: a.liveButFixedOnMain.slice(0, 8).map((v: any) => ({
+      "main commit": a.mainSha,
+      "live commits": a.live.map((l: any) => ({ commit: l.sha ?? "untagged", "traffic %": l.pct, "commits behind main": l.behindBy })),
+      "number of vulnerabilities live but already fixed on main": a.liveButFixedOnMain.length,
+      "examples of vulnerabilities live but already fixed on main": a.liveButFixedOnMain.slice(0, 5).map((v: any) => ({
         id: v.key,
         package: v.pkg,
-        liveVersion: v.version,
-        mainVersion: v.mainVersion,
+        "version live": v.version,
+        "version on main": v.mainVersion,
         severity: v.severity,
       })),
-      moreLiveButFixedOnMain: Math.max(0, a.liveButFixedOnMain.length - 8),
-      changedPackages: a.packageChanges.slice(0, 8),
-      vulnerabilitiesLive: a.liveCves,
-      vulnerabilitiesOnMain: a.mainCves,
+      "vulnerabilities in live packages": a.liveCves,
+      "vulnerabilities in main packages": a.mainCves,
     }));
   }
   if (action === "search") {
@@ -97,7 +96,13 @@ function factsForLlm(action: Action, data: any) {
         app: a.app,
         commits: a.commits.map((c: any) =>
           data.type === "vuln"
-            ? { which: c.label, commit: c.sha, trafficPct: c.pct, affected: c.affected, packages: c.packages }
+            ? {
+                which: c.label,
+                commit: c.sha,
+                trafficPct: c.pct,
+                affected: c.affected,
+                packages: c.packages.map((p: any) => ({ name: p.name, version: p.version, firstFixedVersion: p.fixed })),
+              }
             : {
                 which: c.label,
                 commit: c.sha,
@@ -122,7 +127,9 @@ async function answer(env: Env, action: Action, query: string | null, question: 
   else return { text: MENU_TEXT, data: { kind: "menu" } };
 
   // Inventory is a table, so the template sentence is enough. The others get an LLM summary.
-  const llm = action === "inventory" ? null : await explain(env, question, factsForLlm(action, data));
+  const kind = action === "search" ? `search-${data.type}` : action;
+  const asked = question.startsWith("Search: ") ? `Which apps contain ${query}, on main and live?` : question;
+  const llm = action === "inventory" ? null : await explain(env, kind, asked, factsForLlm(action, data));
   return { text: llm ?? templateFor(action, data), data: { ...data, explainedBy: llm ? "llama-3.3" : "template" } };
 }
 

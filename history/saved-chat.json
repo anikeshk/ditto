@@ -1,1 +1,571 @@
-[]
+[
+ {
+  "role": "user",
+  "text": "What's running?",
+  "data": null,
+  "at": "2026-12-16T06:54:35.877Z"
+ },
+ {
+  "role": "assistant",
+  "text": "acme-web: live ee6ee49 (100%), main ee6ee49, ditto, 26 packages, 34 open CVEs. acme-api: live 6b3fe4b (100%), main de6e161, not ditto, 9 packages, 7 open CVEs.",
+  "data": {
+   "kind": "inventory",
+   "apps": [
+    {
+     "app": "acme-web",
+     "platform": "pages",
+     "url": "https://acme-web-40b.pages.dev",
+     "repo": "ditto-acme/acme-web",
+     "mainSha": "ee6ee49",
+     "live": [
+      {
+       "sha": "ee6ee49",
+       "pct": 100,
+       "deployedAt": "2026-12-16T06:36:21.968465Z"
+      }
+     ],
+     "ditto": true,
+     "packages": 26,
+     "openCves": 34,
+     "sbom": {
+      "live": "/sbom/acme-web/live",
+      "main": "/sbom/acme-web/main"
+     }
+    },
+    {
+     "app": "acme-api",
+     "platform": "workers",
+     "url": "https://acme-api.ditto-acme.workers.dev",
+     "repo": "ditto-acme/acme-api",
+     "mainSha": "de6e161",
+     "live": [
+      {
+       "sha": "6b3fe4b",
+       "pct": 100,
+       "deployedAt": "2026-12-16T06:36:41.431629Z"
+      }
+     ],
+     "ditto": false,
+     "packages": 9,
+     "openCves": 7,
+     "sbom": {
+      "live": "/sbom/acme-api/live",
+      "main": "/sbom/acme-api/main"
+     }
+    }
+   ],
+   "lastSync": {
+    "id": "cf_396dd73490ce44e7fb42827ca901e3b1cb778189ab6c4f254a78befd4871d5e2",
+    "trigger": "manual",
+    "started_at": "2026-12-16T06:51:35.562Z",
+    "finished_at": "2026-12-16T06:51:37.305Z",
+    "status": "done"
+   },
+   "explainedBy": "template"
+  },
+  "at": "2026-12-16T06:54:35.973Z"
+ },
+ {
+  "role": "user",
+  "text": "We merged the starlette fix this morning. Are we safe now?",
+  "data": {
+   "kind": "routed",
+   "action": "ditto",
+   "query": null,
+   "via": "llm"
+  },
+  "at": "2026-12-16T06:54:36.574Z"
+ },
+ {
+  "role": "assistant",
+  "text": "No. The acme-api app has 7 vulnerabilities live but already fixed on main, including CVE-2024-47874 in starlette version 0.38.6, which is version 1.10.0 on main. Deploying main would remove them.",
+  "data": {
+   "kind": "ditto",
+   "apps": [
+    {
+     "app": "acme-web",
+     "platform": "pages",
+     "url": "https://acme-web-40b.pages.dev",
+     "repo": "ditto-acme/acme-web",
+     "mainSha": "ee6ee49",
+     "live": [
+      {
+       "sha": "ee6ee49",
+       "pct": 100,
+       "deployedAt": "2026-12-16T06:36:21.968465Z",
+       "position": "main",
+       "behindBy": 0
+      }
+     ],
+     "status": "ditto",
+     "packageChanges": [],
+     "liveButFixedOnMain": [],
+     "liveCves": 34,
+     "mainCves": 34
+    },
+    {
+     "app": "acme-api",
+     "platform": "workers",
+     "url": "https://acme-api.ditto-acme.workers.dev",
+     "repo": "ditto-acme/acme-api",
+     "mainSha": "de6e161",
+     "live": [
+      {
+       "sha": "6b3fe4b",
+       "pct": 100,
+       "deployedAt": "2026-12-16T06:36:41.431629Z",
+       "position": "behind",
+       "behindBy": 2
+      }
+     ],
+     "status": "behind",
+     "packageChanges": [
+      {
+       "name": "annotated-doc",
+       "live": null,
+       "main": "0.0.7"
+      },
+      {
+       "name": "fastapi",
+       "live": "0.115.0",
+       "main": "0.168.1"
+      },
+      {
+       "name": "opentelemetry-api",
+       "live": null,
+       "main": "1.46.1"
+      },
+      {
+       "name": "starlette",
+       "live": "0.38.6",
+       "main": "1.10.0"
+      }
+     ],
+     "liveButFixedOnMain": [
+      {
+       "key": "CVE-2024-47874",
+       "ids": [
+        "GHSA-f96h-pmfr-66vw",
+        "PYSEC-2026-1943"
+       ],
+       "summary": "Starlette Denial of service (DoS) via multipart/form-data",
+       "severity": "HIGH",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "0.40.0",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      },
+      {
+       "key": "CVE-2025-54121",
+       "ids": [
+        "GHSA-2c2j-9gv5-cj73",
+        "PYSEC-2026-1941"
+       ],
+       "summary": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+       "severity": "MODERATE",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "0.47.2",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      },
+      {
+       "key": "CVE-2026-48710",
+       "ids": [
+        "GHSA-86qp-5c8j-p5mr",
+        "PYSEC-2026-161"
+       ],
+       "summary": "Starlette has missing Host header validation that poisons request.url.path, bypassing path-based security checks",
+       "severity": "MODERATE",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "1.0.1",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      },
+      {
+       "key": "CVE-2026-48817",
+       "ids": [
+        "GHSA-x746-7m8f-x49c",
+        "PYSEC-2026-2280"
+       ],
+       "summary": "Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
+       "severity": "MODERATE",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "1.1.0",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      },
+      {
+       "key": "CVE-2026-48818",
+       "ids": [
+        "GHSA-wqp7-x3pw-xc5r",
+        "PYSEC-2026-2281"
+       ],
+       "summary": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+       "severity": "HIGH",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "1.1.0",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      },
+      {
+       "key": "CVE-2026-54282",
+       "ids": [
+        "GHSA-jp82-jpqv-5vv3",
+        "PYSEC-2026-248"
+       ],
+       "summary": "Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname",
+       "severity": "LOW",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "1.3.0",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      },
+      {
+       "key": "CVE-2026-54283",
+       "ids": [
+        "GHSA-82w8-qh3p-5jfq",
+        "PYSEC-2026-249"
+       ],
+       "summary": "Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS",
+       "severity": "HIGH",
+       "pkg": "starlette",
+       "version": "0.38.6",
+       "scope": "required",
+       "fixed": "1.3.1",
+       "mainVersion": "1.10.0",
+       "livePct": 100
+      }
+     ],
+     "liveCves": 7,
+     "mainCves": 0
+    }
+   ],
+   "lastSync": {
+    "id": "cf_396dd73490ce44e7fb42827ca901e3b1cb778189ab6c4f254a78befd4871d5e2",
+    "trigger": "manual",
+    "started_at": "2026-12-16T06:51:35.562Z",
+    "finished_at": "2026-12-16T06:51:37.305Z",
+    "status": "done"
+   },
+   "explainedBy": "llama-3.3"
+  },
+  "at": "2026-12-16T06:54:37.635Z"
+ },
+ {
+  "role": "user",
+  "text": "Search: CVE-2024-47874",
+  "data": null,
+  "at": "2026-12-16T06:54:37.796Z"
+ },
+ {
+  "role": "assistant",
+  "text": "acme-api's live commit 6b3fe4b is affected, serving 100% of traffic, but its main commit de6e161 is not.",
+  "data": {
+   "kind": "search",
+   "query": "CVE-2024-47874",
+   "type": "vuln",
+   "found": true,
+   "advisory": {
+    "id": "CVE-2024-47874",
+    "aliases": [
+     "GHSA-f96h-pmfr-66vw",
+     "CVE-2024-47874",
+     "PYSEC-2026-1943"
+    ],
+    "summary": "Starlette Denial of service (DoS) via multipart/form-data",
+    "severity": "HIGH",
+    "url": "https://osv.dev/vulnerability/GHSA-f96h-pmfr-66vw"
+   },
+   "apps": [
+    {
+     "app": "acme-api",
+     "commits": [
+      {
+       "label": "main",
+       "sha": "de6e161",
+       "pct": 0,
+       "affected": false,
+       "packages": []
+      },
+      {
+       "label": "live",
+       "sha": "6b3fe4b",
+       "pct": 100,
+       "affected": true,
+       "packages": [
+        {
+         "name": "starlette",
+         "version": "0.38.6",
+         "scope": "required",
+         "fixed": "0.40.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "explainedBy": "llama-3.3"
+  },
+  "at": "2026-12-16T06:54:38.551Z"
+ },
+ {
+  "role": "user",
+  "text": "is acme-web on a vulnerable axios?",
+  "data": {
+   "kind": "routed",
+   "action": "search",
+   "query": "axios",
+   "via": "llm"
+  },
+  "at": "2026-12-16T06:54:39.267Z"
+ },
+ {
+  "role": "assistant",
+  "text": "Yes, acme-web's live and main axios version, 1.7.2, has 34 reported vulnerabilities.",
+  "data": {
+   "kind": "search",
+   "query": "axios",
+   "type": "package",
+   "found": true,
+   "advisory": null,
+   "apps": [
+    {
+     "app": "acme-web",
+     "commits": [
+      {
+       "label": "main and live",
+       "sha": "ee6ee49",
+       "pct": 100,
+       "versions": [
+        {
+         "version": "1.7.2",
+         "scope": "required"
+        }
+       ],
+       "vulns": [
+        {
+         "id": "CVE-2024-39338",
+         "severity": "HIGH",
+         "summary": "Server-Side Request Forgery in axios",
+         "fixed": "1.7.4"
+        },
+        {
+         "id": "CVE-2025-27152",
+         "severity": "HIGH",
+         "summary": "axios Requests Vulnerable To Possible SSRF and Credential Leakage via Absolute URL",
+         "fixed": "1.8.2"
+        },
+        {
+         "id": "CVE-2025-58754",
+         "severity": "HIGH",
+         "summary": "Axios is vulnerable to DoS attack through lack of data size check",
+         "fixed": "1.12.0"
+        },
+        {
+         "id": "CVE-2025-62718",
+         "severity": "MODERATE",
+         "summary": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF",
+         "fixed": "1.15.0"
+        },
+        {
+         "id": "CVE-2026-101902",
+         "severity": "MODERATE",
+         "summary": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+         "fixed": "1.20.0"
+        },
+        {
+         "id": "CVE-2026-101904",
+         "severity": "MODERATE",
+         "summary": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+         "fixed": "1.20.0"
+        },
+        {
+         "id": "CVE-2026-101908",
+         "severity": "MODERATE",
+         "summary": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+         "fixed": "1.20.0"
+        },
+        {
+         "id": "CVE-2026-25639",
+         "severity": "HIGH",
+         "summary": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+         "fixed": "1.13.5"
+        },
+        {
+         "id": "CVE-2026-40175",
+         "severity": "MODERATE",
+         "summary": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain",
+         "fixed": "1.15.0"
+        },
+        {
+         "id": "CVE-2026-42033",
+         "severity": "HIGH",
+         "summary": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42034",
+         "severity": "MODERATE",
+         "summary": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42035",
+         "severity": "HIGH",
+         "summary": "Axios: Header Injection via Prototype Pollution",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42036",
+         "severity": "MODERATE",
+         "summary": "Axios: HTTP adapter streamed responses bypass maxContentLength",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42037",
+         "severity": "MODERATE",
+         "summary": "Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42038",
+         "severity": "MODERATE",
+         "summary": "Axios: no_proxy bypass via IP alias allows SSRF",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42039",
+         "severity": "MODERATE",
+         "summary": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42040",
+         "severity": "LOW",
+         "summary": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42041",
+         "severity": "MODERATE",
+         "summary": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42042",
+         "severity": "MODERATE",
+         "summary": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42043",
+         "severity": "HIGH",
+         "summary": "Axios: Incomplete Fix for CVE-2025-62718 \u2014 NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+         "fixed": "1.15.1"
+        },
+        {
+         "id": "CVE-2026-42044",
+         "severity": "MODERATE",
+         "summary": "Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`",
+         "fixed": "1.15.2"
+        },
+        {
+         "id": "CVE-2026-42264",
+         "severity": "HIGH",
+         "summary": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking",
+         "fixed": "1.15.2"
+        },
+        {
+         "id": "CVE-2026-44486",
+         "severity": "HIGH",
+         "summary": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection",
+         "fixed": "1.16.0"
+        },
+        {
+         "id": "CVE-2026-44487",
+         "severity": "HIGH",
+         "summary": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter",
+         "fixed": "1.16.0"
+        },
+        {
+         "id": "CVE-2026-44488",
+         "severity": "HIGH",
+         "summary": "Allocation of Resources Without Limits or Throttling in Axios",
+         "fixed": "1.16.0"
+        },
+        {
+         "id": "CVE-2026-44490",
+         "severity": "MODERATE",
+         "summary": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions",
+         "fixed": "1.16.0"
+        },
+        {
+         "id": "CVE-2026-44494",
+         "severity": "HIGH",
+         "summary": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`",
+         "fixed": "1.16.0"
+        },
+        {
+         "id": "CVE-2026-44495",
+         "severity": "HIGH",
+         "summary": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge",
+         "fixed": "1.15.2"
+        },
+        {
+         "id": "CVE-2026-44496",
+         "severity": "HIGH",
+         "summary": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection",
+         "fixed": "1.16.0"
+        },
+        {
+         "id": "CVE-2026-67312",
+         "severity": "MODERATE",
+         "summary": "Axios: Deep formToJSON Key Recursion Can Cause Denial of Service",
+         "fixed": "1.18.0"
+        },
+        {
+         "id": "CVE-2026-67313",
+         "severity": "MODERATE",
+         "summary": "Axios: Excessive recursion in formDataToJSON can cause denial of service",
+         "fixed": "1.18.0"
+        },
+        {
+         "id": "CVE-2026-67316",
+         "severity": "MODERATE",
+         "summary": "Axios: Prototype pollution gadgets can alter axios request construction",
+         "fixed": "1.18.0"
+        },
+        {
+         "id": "CVE-2026-67317",
+         "severity": "MODERATE",
+         "summary": "Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`",
+         "fixed": "1.18.0"
+        },
+        {
+         "id": "CVE-2026-67319",
+         "severity": "MODERATE",
+         "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+         "fixed": "1.18.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "explainedBy": "llama-3.3"
+  },
+  "at": "2026-12-16T06:54:51.187Z"
+ }
+]

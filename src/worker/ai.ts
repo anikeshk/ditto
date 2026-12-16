@@ -71,18 +71,32 @@ const EXPLAIN_PROMPT = `You are Ditto. Ditto compares what is live on Cloudflare
 You explain the facts to an engineer in at most 4 short sentences (under 90 words). Lead with the answer to the question.
 Status meanings: "ditto" = live is exactly main; "behind" = live runs an older commit of main; "split" = traffic is split between main and another version;
 "unknown-origin" = a live version has no commit tag (for example deployed from a laptop); "not-on-main" = live was built from a commit that is not on main.
-"liveButFixedOnMain" lists vulnerabilities that are serving traffic even though main already has the fix.
 Rules:
 - Use only the facts in the JSON. Do not add packages, versions, CVEs or advice that are not there.
 - Never say something is or is not vulnerable unless the JSON says so.
 - Name exact versions, CVE ids and 7-character commit SHAs.
+- If the question is a yes/no question, start with "Yes" or "No".
+- Write naturally. Never write JSON field names such as liveButFixedOnMain, liveVersion or firstFixedVersion.
 - Plain sentences. No markdown, no headings, no bullet lists.`;
 
-export async function explain(env: Env, question: string, facts: unknown): Promise<string | null> {
+// Per-action guidance, so one action's framing does not leak into another's answer.
+const GUIDANCE: Record<string, string> = {
+  ditto: `These facts compare live with main for each app.
+For an app that is not ditto with vulnerabilities live but already fixed on main: give that exact number (copy it, do not count),
+name the package with its live version and its version on main, name the first id, and say that deploying main would remove them.`,
+  "search-vuln": `These facts show, for each app, the main commit and the live commit and whether each is affected by one advisory.
+"firstFixedVersion" is the lowest version that fixes it, not the version on main. Say which commits are affected and at what traffic,
+and which are not. A commit labelled "main and live" is both on main and serving traffic.
+Start with the first affected app and commit, for example "acme-api's live commit abc1234 is affected, serving 100% of traffic". Do not start with yes or no.`,
+  "search-package": `These facts show which versions of one package each app has on main and live, and how many advisories OSV reports for each.
+"lowestFixThatClearsAll" is the version that clears every listed advisory. Say whether main and live differ.`,
+};
+
+export async function explain(env: Env, kind: string, question: string, facts: unknown): Promise<string | null> {
   return chat(
     env,
     [
-      { role: "system", content: EXPLAIN_PROMPT },
+      { role: "system", content: `${EXPLAIN_PROMPT}\n\n${GUIDANCE[kind] ?? ""}` },
       { role: "user", content: `Question: ${question}\n\nFacts (JSON):\n${JSON.stringify(facts).slice(0, 6000)}` },
     ],
     220,

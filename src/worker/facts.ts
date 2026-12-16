@@ -246,7 +246,10 @@ async function trackedCommits(db: D1Database, app: AppConfig) {
   const row = await appRow(db, app.name);
   const live = await liveRows(db, app.name);
   const out: { sha: string; label: string; pct: number }[] = [];
-  if (row?.main_sha) out.push({ sha: row.main_sha, label: "main", pct: live.find((l) => l.sha === row.main_sha)?.trafficPct ?? 0 });
+  if (row?.main_sha) {
+    const pct = live.filter((l) => l.sha === row.main_sha).reduce((n, l) => n + l.trafficPct, 0);
+    out.push({ sha: row.main_sha, label: pct > 0 ? "main and live" : "main", pct });
+  }
   for (const l of live) if (l.sha && l.sha !== row?.main_sha) out.push({ sha: l.sha, label: "live", pct: l.trafficPct });
   return out;
 }
