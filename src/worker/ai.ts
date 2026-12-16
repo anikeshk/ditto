@@ -82,8 +82,11 @@ Rules:
 // Per-action guidance, so one action's framing does not leak into another's answer.
 const GUIDANCE: Record<string, string> = {
   ditto: `These facts compare live with main for each app.
+For every app that is not ditto, say in plain words what is wrong: "behind" = live runs an older commit of main;
+"split" = traffic is split, give the percentages; "unknown-origin" = a live version has no commit tag, so nobody can tell which code is serving traffic
+or what it contains; "not-on-main" = live was built from a commit that is not on main.
 For an app that is not ditto with vulnerabilities live but already fixed on main: give that exact number (copy it, do not count),
-name the package with its live version and its version on main, name the first id, and say that deploying main would remove them.`,
+name the package with its live version and its version on main, name the first id, say what share of traffic still runs the vulnerable version when it is under 100%, and say that deploying main fully would remove them.`,
   "search-vuln": `These facts show, for each app, the main commit and the live commit and whether each is affected by one advisory.
 "firstFixedVersion" is the lowest version that fixes it, not the version on main. Say which commits are affected and at what traffic,
 and which are not. A commit labelled "main and live" is both on main and serving traffic.

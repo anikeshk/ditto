@@ -182,7 +182,7 @@ export default function App() {
                 <p className="note">routed to {m.data.action}{m.data.query ? ` "${m.data.query}"` : ""} by {m.data.via}</p>
               )}
               {m.role === "assistant" && m.data?.explainedBy && (
-                <p className="note">Summary by {m.data.explainedBy === "template" ? "template (LLM unavailable)" : "Llama 3.3"}; table from SQL.</p>
+                <p className="note">{m.data.explainedBy === "sql" ? "Straight from SQL, no LLM." : `Summary by ${m.data.explainedBy === "template" ? "template (LLM unavailable)" : "Llama 3.3"}; table from SQL.`}</p>
               )}
             </div>
           </div>

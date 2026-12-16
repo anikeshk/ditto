@@ -61,7 +61,7 @@
     "finished_at": "2026-12-16T06:51:37.305Z",
     "status": "done"
    },
-   "explainedBy": "template"
+   "explainedBy": "sql"
   },
   "at": "2026-12-16T06:54:35.973Z"
  },
@@ -472,7 +472,7 @@
         {
          "id": "CVE-2026-42043",
          "severity": "HIGH",
-         "summary": "Axios: Incomplete Fix for CVE-2025-62718 \u2014 NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+         "summary": "Axios: Incomplete Fix for CVE-2025-62718 — NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
          "fixed": "1.15.1"
         },
         {

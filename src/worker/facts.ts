@@ -139,8 +139,9 @@ export async function inventory(db: D1Database) {
     const row = await appRow(db, app.name);
     const live = await liveRows(db, app.name);
     const primary = live[0];
-    let packages = 0;
-    let openCves = 0;
+    // null = unknown: the live version has no commit tag, so its packages can't be known.
+    let packages: number | null = primary && !primary.sha ? null : 0;
+    let openCves: number | null = packages;
     if (primary?.sha) {
       const comps = await componentsAt(db, app.name, primary.sha);
       packages = comps.filter((c) => c.scope === "required").length;

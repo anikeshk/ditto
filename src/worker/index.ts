@@ -44,7 +44,8 @@ function templateFor(action: Action, data: any): string {
     return data.apps
       .map((a: any) => {
         const live = a.live.map((l: any) => `${l.sha ?? "unknown origin"} (${l.pct}%)`).join(" + ") || "nothing live";
-        return `${a.app}: live ${live}, main ${a.mainSha ?? "?"}, ${a.ditto ? "ditto" : "not ditto"}, ${a.packages} packages, ${a.openCves} open CVEs.`;
+        const counts = a.packages === null ? "packages unknown (untagged version)" : `${a.packages} packages, ${a.openCves} open CVEs`;
+        return `${a.app}: live ${live}, main ${a.mainSha ?? "?"}, ${a.ditto ? "ditto" : "not ditto"}, ${counts}.`;
       })
       .join(" ");
   }
@@ -81,6 +82,7 @@ function factsForLlm(action: Action, data: any) {
         package: v.pkg,
         "version live": v.version,
         "version on main": v.mainVersion,
+        "traffic % still running the vulnerable version": v.livePct,
         severity: v.severity,
       })),
       "vulnerabilities in live packages": a.liveCves,
@@ -130,7 +132,7 @@ async function answer(env: Env, action: Action, query: string | null, question: 
   const kind = action === "search" ? `search-${data.type}` : action;
   const asked = question.startsWith("Search: ") ? `Which apps contain ${query}, on main and live?` : question;
   const llm = action === "inventory" ? null : await explain(env, kind, asked, factsForLlm(action, data));
-  return { text: llm ?? templateFor(action, data), data: { ...data, explainedBy: llm ? "llama-3.3" : "template" } };
+  return { text: llm ?? templateFor(action, data), data: { ...data, explainedBy: llm ? "llama-3.3" : action === "inventory" ? "sql" : "template" } };
 }
 
 async function handleChat(req: Request, env: Env): Promise<Response> {
