@@ -47,8 +47,8 @@ export function InventoryCard({ data }: { data: any }) {
               <th>Live</th>
               <th>Main</th>
               <th>Status</th>
-              <th>Packages</th>
               <th>CVEs live</th>
+              <th>Packages</th>
               <th>SBOM</th>
             </tr>
           </thead>
@@ -65,9 +65,9 @@ export function InventoryCard({ data }: { data: any }) {
                   ))}
                 </td>
                 <td><Sha sha={a.mainSha} /></td>
-                <td><Badge status={a.ditto ? "ditto" : a.live.some((l: any) => !l.sha) ? "unknown-origin" : a.live.length > 1 ? "split" : "behind"} /></td>
-                <td>{a.packages ?? "unknown"}</td>
+                <td><Badge status={a.ditto ? "ditto" : a.live.length === 0 ? "not-deployed" : a.live.some((l: any) => !l.sha) ? "unknown-origin" : a.live.length > 1 ? "split" : "behind"} /></td>
                 <td className={a.openCves !== 0 ? "badnum" : ""}>{a.openCves ?? "unknown"}</td>
+                <td>{a.packages ?? "unknown"}</td>
                 <td className="links">
                   <a href={a.sbom.live} target="_blank" rel="noreferrer">live</a>
                   <a href={a.sbom.main} target="_blank" rel="noreferrer">main</a>
