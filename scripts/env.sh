@@ -120,12 +120,13 @@ case "$cmd" in
 import json, sys
 c = json.load(sys.stdin)
 s = c.get("lastSync") or {}
-print(f"  mode:       {c[\"mode\"]}")
-print(f"  free text:  {\"on\" if c[\"freeText\"] else \"off\"}")
-print(f"  sync every: {c[\"syncEvery\"]}")
-print(f"  last sync:  {s.get(\"finished_at\") or s.get(\"started_at\") or \"never\"} ({s.get(\"status\", \"-\")}, {s.get(\"trigger\", \"-\")})")
+when = s.get("finished_at") or s.get("started_at") or "never"
+print("  mode:       " + c["mode"])
+print("  free text:  " + ("on" if c["freeText"] else "off"))
+print("  sync every: " + c["syncEvery"])
+print("  last sync:  %s (%s, %s)" % (when, s.get("status", "-"), s.get("trigger", "-")))
 for a in c["apps"]:
-    print(f"  app:        {a[\"name\"]:9} {a[\"url\"]}")
+    print("  app:        %-9s %s" % (a["name"], a["url"]))
 '
     for u in https://acme-web-40b.pages.dev https://acme-api.ditto-acme.workers.dev/api/orders; do
       printf '  %-55s HTTP %s\n' "$u" "$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$u")"
