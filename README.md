@@ -57,7 +57,7 @@ All of these states were exercised on the live system.
 | Workflow coordination | `SyncWorkflow`: per-app steps for main HEAD, live deployment and lockfile parsing, then OSV matching in batches, each step retried |
 | Chat input | React chat with fixed buttons plus free text |
 | Memory / state | A `ChatSession` Durable Object per chat (SQLite storage), and D1 for inventory and history |
-| Prompt history | [`prompts/`](prompts/) |
+| Design page | [`prompts/`](prompts/) |
 
 ### How a sync works
 
